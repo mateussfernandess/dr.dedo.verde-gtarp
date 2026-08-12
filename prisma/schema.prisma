@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum Role {
+  USER
+  ADMIN
+}
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String?
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  brands    Brand[]
+}
+model Brand {
+  id        String   @id @default(uuid())
+  name      String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  strains   Strain[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([name, userId])
+}
+model Strain {
+  id               String   @id @default(uuid())
+  name             String
+  brandId          String
+  brand            Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  yield            Int
+  speed            Int
+  seeds            Int
+  value            Int
+  potency          Int
+  waterEconomy     Int
+  fertEconomy      Int
+  nutriEconomy     Int
+  flowerQuantity   Int      @default(0)
+  seedQuantity     Int      @default(0)
+  fatherId         String?
+  father           Strain?  @relation("StrainFather", fields: [fatherId], references: [id])
+  childrenAsFather Strain[] @relation("StrainFather")
+  motherId         String?
+  mother           Strain?  @relation("StrainMother", fields: [motherId], references: [id])
+  childrenAsMother Strain[] @relation("StrainMother")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
