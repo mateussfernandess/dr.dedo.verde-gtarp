@@ -1,0 +1,3 @@
+## 2024-08-14 - Icon-Only Button Accessibility Pattern
+**Learning:** Found an icon-only delete button (`Trash2`) in `UserList.tsx` that lacked `aria-label`, `title`, and interactive states (`disabled` during async actions, `focus-visible`). This makes the critical delete action inaccessible to screen readers and keyboard users, and confusing for mouse users without a tooltip. The pattern of missing interactive visual feedback and accessibility metadata on icon buttons seems to be present.
+**Action:** Always ensure icon-only interactive elements contain `aria-label`, `title`, `disabled` state handling during async operations, and robust keyboard navigation styles (`focus-visible:ring-2`).
