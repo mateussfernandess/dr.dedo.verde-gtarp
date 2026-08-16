@@ -1,0 +1,3 @@
+## 2025-08-16 - Icon-Only Button Accessibility Pattern
+**Learning:** Found an icon-only delete button in `src/app/admin/UserList.tsx` that lacked `aria-label`, visual focus/hover states, and loading/disabled states. This is a common pattern in tables with action columns.
+**Action:** Always ensure icon-only action buttons have dynamic `aria-label`s (e.g., "Excluir usuário [Nome]"), `title` tooltips, `disabled` states tied to ongoing transitions (`isPending`), and proper visual feedback using existing Tailwind utility classes (`hover:text-red-800 focus:outline-none focus:ring-2 focus:ring-red-500 rounded disabled:opacity-50 disabled:cursor-not-allowed p-1`).
