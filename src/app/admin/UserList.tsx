@@ -13,7 +13,7 @@ export default function UserList({ users, currentUserId }: { users: any[], curre
                         <tr key={u.id}>
                             <td className="py-4 pl-4 pr-3">{u.name||'-'} ({u.role})</td><td className="px-3 py-4">{u.email}</td>
                             <td className="py-4 pl-3 pr-4 text-right">
-                                {u.id !== currentUserId && <button onClick={() => confirm('Excluir?') && startTransition(()=>{deleteUser(u.id)})} className="text-red-600"><Trash2 className="h-5 w-5" /></button>}
+                                {u.id !== currentUserId && <button aria-label={`Excluir usuário ${u.name || u.email}`} title="Excluir usuário" disabled={isPending} onClick={() => confirm('Excluir?') && startTransition(()=>{deleteUser(u.id)})} className="text-red-600 hover:bg-red-50 p-1 rounded transition-colors focus-visible:ring-2 focus-visible:ring-red-500 focus:outline-none disabled:opacity-50 inline-flex items-center justify-center"><Trash2 className="h-5 w-5" /></button>}
                             </td>
                         </tr>
                     ))}
