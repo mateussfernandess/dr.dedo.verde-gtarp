@@ -1,0 +1,3 @@
+## 2023-10-27 - Icon-only buttons lacking ARIA labels
+**Learning:** Icon-only buttons in the application frequently lack `aria-label` attributes or title tags (e.g., the delete button in UserList). This causes screen readers to have no context for what the button does. Additionally, loading states during async actions (like deleting a user) often lack disabled states, allowing multiple submissions and reducing feedback.
+**Action:** When inspecting component files, specifically hunt for `<button>` elements that only contain an icon (like `lucide-react` icons). Ensure they have an `aria-label`, a `title`, and appropriate focus/hover/disabled states (using `isPending` or similar) to improve keyboard accessibility and screen reader support.
