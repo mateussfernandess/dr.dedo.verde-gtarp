@@ -1,0 +1,3 @@
+## 2024-08-21 - [A11y/UX] Add labels and states to icon-only action buttons
+**Learning:** Icon-only action buttons (like delete user) frequently miss `aria-label`s, `title` tooltips, disabled states for async actions, and focus/hover indicator styles. These are critical for keyboard navigation and screen readers.
+**Action:** Always ensure that any icon-only button implemented (or encountered during UX passes) has an explicit `aria-label`, a `title` tooltip, visually distinct disabled states (`disabled:opacity-50 disabled:cursor-not-allowed`), and keyboard focus rings (`focus-visible:ring-2 focus-visible:outline-none`). This provides a complete and accessible interaction model.
