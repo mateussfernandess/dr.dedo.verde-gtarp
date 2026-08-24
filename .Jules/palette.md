@@ -1,0 +1,3 @@
+## 2026-08-24 - Login Form Accessibility
+**Learning:** Next.js authentication forms in this project frequently lack semantic `<label>` associations with their respective `<input>` elements, impacting screen reader usability. Additionally, visual states for interaction (hover, focus, disabled) need reinforcement to aid keyboard navigation.
+**Action:** When updating existing forms or creating new ones, strictly enforce the use of `<label>` elements with `htmlFor` matching the `id` of the input. Standardize interactive elements to always include `hover:`, `focus:ring-2`, and `disabled:opacity-50 disabled:cursor-not-allowed` Tailwind utilities to maintain an accessible baseline.
