@@ -1,0 +1,3 @@
+## 2023-10-27 - Form Labels and Dynamic Error Announcements
+**Learning:** Found a pattern where important app forms lacked explicit label associations (via `id`/`htmlFor`) for inputs and failed to properly announce error messages dynamically via screen readers (missing `role="alert"`). The app has a high density of forms where layout and visual presentation sometimes hid these missing semantic tags.
+**Action:** Always ensure that form inputs have explicitly defined `label` tags bound by `id`, error states have `role="alert"` for immediate screen reader feedback, and focus states are visibly distinguishable using `.focus:ring-2` on interactive elements.
